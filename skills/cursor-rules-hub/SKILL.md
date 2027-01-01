@@ -16,10 +16,10 @@ Production Cursor `.cursor/rules/*.mdc` authoring hub covering tight glob scopin
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cursor-rules-hub.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json || node "$HOME/.agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs" --json || node "%USERPROFILE%/.agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs" --json || node .claude/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json || node .cursor/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json
+node .agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs`, `.claude/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs`, `.cursor/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs` and global `-g` installs at `~/.agents/skills/cursor-rules-hub/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json` or `node .cursor/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cursor-rules-hub.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

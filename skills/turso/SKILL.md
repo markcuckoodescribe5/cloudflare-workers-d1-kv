@@ -16,10 +16,10 @@ Production Turso and libSQL engineering covering local embedded replicas with mi
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-turso.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/turso/scripts/check-turso.mjs --json || node "$HOME/.agents/skills/turso/scripts/check-turso.mjs" --json || node "%USERPROFILE%/.agents/skills/turso/scripts/check-turso.mjs" --json || node .claude/skills/turso/scripts/check-turso.mjs --json || node .cursor/skills/turso/scripts/check-turso.mjs --json
+node .agents/skills/turso/scripts/check-turso.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/turso/scripts/check-turso.mjs`, `.claude/skills/turso/scripts/check-turso.mjs`, `.cursor/skills/turso/scripts/check-turso.mjs` and global `-g` installs at `~/.agents/skills/turso/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/turso/scripts/check-turso.mjs --json` or `node .cursor/skills/turso/scripts/check-turso.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-turso.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

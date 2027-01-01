@@ -16,10 +16,10 @@ Production AI video generation kit orchestrating multi-shot diffusion storyboard
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-ai-video-gen-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json || node "$HOME/.agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs" --json || node "%USERPROFILE%/.agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs" --json || node .claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json || node .cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json
+node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`, `.claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`, `.cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs` and global `-g` installs at `~/.agents/skills/ai-video-gen-kit/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json` or `node .cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-ai-video-gen-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
