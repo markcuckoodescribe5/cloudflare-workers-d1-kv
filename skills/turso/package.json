@@ -1,12 +1,10 @@
 {
-  "name": "turso-skill-tools",
-  "version": "2.3.3",
+  "name": "@markcuckoodescribe5/turso-check",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": {
-    "check": "node scripts/check-turso.mjs --json",
-    "check:strict": "node scripts/check-turso.mjs --strict",
-    "check:schema": "node scripts/check-turso.mjs --schema"
+  "dependencies": {
+    "@tsconfig/strictest": "^2.0.5"
   }
 }
