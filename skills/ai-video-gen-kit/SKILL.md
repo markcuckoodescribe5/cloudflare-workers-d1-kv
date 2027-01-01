@@ -4,7 +4,7 @@ description: "Production AI video generation kit orchestrating multi-shot diffus
 license: MIT
 metadata:
   category: "AI Video Generation"
-  version: "2.3.3"
+  version: "2.4.0"
 ---
 
 # AI Video Gen Kit
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Enforcing deterministic seed derivation, frame-count alignment (4k+1 / 8k+1), and resolution divisibility before GPU dispatch
 - Preventing CUDA out-of-memory crashes during sequential multi-clip generation by isolating per-shot cache cleanup
 - Assembling generated diffusion clips into normalized yuv420p H.264 masters via atomic FFmpeg concat lists
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-ai-video-gen-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json || node .claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json || node .cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`, `.claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`, or `.cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 

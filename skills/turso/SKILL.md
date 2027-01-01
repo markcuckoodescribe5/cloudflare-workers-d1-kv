@@ -4,7 +4,7 @@ description: "Production Turso and libSQL engineering covering local embedded re
 license: MIT
 metadata:
   category: "Edge And Serverless Databases"
-  version: "2.3.3"
+  version: "2.4.0"
 ---
 
 # Turso
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Enforcing database-per-tenant isolation and scoped Turso group tokens in multi-tenant SaaS backends
 - Eliminating SQL injection and N+1 network round-trips over HTTP/Hrana with parameterized batch queries
 - Hardening embedded SQLite replica encryption (`encryptionKey`), startup sync health, and graceful shutdown
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-turso.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/turso/scripts/check-turso.mjs --json || node .claude/skills/turso/scripts/check-turso.mjs --json || node .cursor/skills/turso/scripts/check-turso.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/turso/scripts/check-turso.mjs`, `.claude/skills/turso/scripts/check-turso.mjs`, or `.cursor/skills/turso/scripts/check-turso.mjs`.)*
 
 ## Architecture & Implementation Rules
 

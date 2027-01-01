@@ -4,7 +4,7 @@ description: "Production Cursor `.cursor/rules/*.mdc` authoring hub covering tig
 license: MIT
 metadata:
   category: "AI Coding Workflows & Rules"
-  version: "2.3.3"
+  version: "2.4.0"
 ---
 
 # Cursor Rules Hub
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Migrating legacy monolithic `.cursorrules` files into glob-targeted MDC rules with clear `alwaysApply` governance
 - Encoding concrete code invariants, banned anti-patterns, and exact CLI verification commands inside Cursor rules
 - Auditing Cursor rule libraries for conflicting instructions, vague prose, and broken glob patterns
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cursor-rules-hub.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json || node .claude/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json || node .cursor/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs`, `.claude/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs`, or `.cursor/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs`.)*
 
 ## Architecture & Implementation Rules
 

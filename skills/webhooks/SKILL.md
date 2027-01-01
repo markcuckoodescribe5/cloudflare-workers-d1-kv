@@ -4,7 +4,7 @@ description: "Production webhook ingestion and delivery engineering covering raw
 license: MIT
 metadata:
   category: "Event-Driven API Patterns"
-  version: "2.3.3"
+  version: "2.4.0"
 ---
 
 # Webhooks
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Decoupling webhook HTTP ingress (`202 Accepted` in < 250 ms) from slow downstream business workers via durable queues
 - Preventing timing side-channel leaks using `crypto.timingSafeEqual` on equal-length digest buffers
 - Designing outbound webhook delivery engines with exponential backoff, circuit breakers, and SSRF egress filtering
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-webhooks.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/webhooks/scripts/check-webhooks.mjs --json || node .claude/skills/webhooks/scripts/check-webhooks.mjs --json || node .cursor/skills/webhooks/scripts/check-webhooks.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/webhooks/scripts/check-webhooks.mjs`, `.claude/skills/webhooks/scripts/check-webhooks.mjs`, or `.cursor/skills/webhooks/scripts/check-webhooks.mjs`.)*
 
 ## Architecture & Implementation Rules
 

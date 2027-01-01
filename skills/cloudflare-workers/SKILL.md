@@ -4,7 +4,7 @@ description: "Production Cloudflare Workers edge engineering using WinterCG Web 
 license: MIT
 metadata:
   category: "Edge & Serverless Cloud"
-  version: "2.3.3"
+  version: "2.4.0"
 ---
 
 # Cloudflare Workers
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Managing typed `Env` bindings (KV, R2, D1, Queues, Durable Objects) without leaking mutable state across isolates
 - Configuring `wrangler.toml` pinned `compatibility_date`, `nodejs_compat`, custom domains, and disabling preview endpoints
 - Using `ctx.waitUntil()`, Web Crypto (`crypto.subtle`), and streaming `Response` bodies within Worker CPU budgets
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cloudflare-workers.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json || node .claude/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json || node .cursor/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`, `.claude/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`, or `.cursor/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`.)*
 
 ## Architecture & Implementation Rules
 

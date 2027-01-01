@@ -4,7 +4,7 @@ description: "Production Cloudflare Workers edge kit combining Web Crypto HMAC r
 license: MIT
 metadata:
   category: "Edge Computing & Serverless"
-  version: "2.3.3"
+  version: "2.4.0"
 ---
 
 # Cloudflare Edge Kit
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Implementing strongly consistent per-tenant rate limiting via Cloudflare Durable Objects instead of eventually consistent KV counters
 - Serving stale-while-revalidate edge responses with `caches.default` and deterministic cache-key normalization
 - Offloading audit metrics and cache refreshes to `ctx.waitUntil()` without blocking client TTFB
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cloudflare-edge-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json || node .claude/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json || node .cursor/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, `.claude/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, or `.cursor/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 
