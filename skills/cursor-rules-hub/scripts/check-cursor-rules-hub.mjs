@@ -4,6 +4,7 @@
 // Repository Baseline Suite: markcuckoodescribe5/cloudflare-workers-d1-kv (edition 11c758f7ab59)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cursor-rules-hub";
 const SKILL_TITLE = "Cursor Rules Hub";

@@ -4,6 +4,7 @@
 // Repository Baseline Suite: markcuckoodescribe5/cloudflare-workers-d1-kv (edition c3149976b305)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "turso";
 const SKILL_TITLE = "Turso";

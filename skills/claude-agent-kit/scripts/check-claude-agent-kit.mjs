@@ -4,6 +4,7 @@
 // Repository Baseline Suite: markcuckoodescribe5/cloudflare-workers-d1-kv (edition 2338299a7c85)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "claude-agent-kit";
 const SKILL_TITLE = "Claude Agent Kit";
