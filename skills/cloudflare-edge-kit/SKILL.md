@@ -11,6 +11,16 @@ metadata:
 
 Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly consistent rate limiting, Cache API edge caching, and non-blocking `ctx.waitUntil` telemetry.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cloudflare-edge-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json || node "$HOME/.agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs" --json || node "%USERPROFILE%/.agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs" --json || node .claude/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json || node .cursor/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, `.claude/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, `.cursor/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs` and global `-g` installs at `~/.agents/skills/cloudflare-edge-kit/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Implementing strongly consistent per-tenant rate limiting via Cloudflare Durable Objects instead of eventually consistent KV counters
 - Serving stale-while-revalidate edge responses with `caches.default` and deterministic cache-key normalization
 - Offloading audit metrics and cache refreshes to `ctx.waitUntil()` without blocking client TTFB
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cloudflare-edge-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json || node .claude/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json || node .cursor/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, `.claude/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, or `.cursor/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -11,6 +11,16 @@ metadata:
 
 Production Cloudflare Workers edge engineering using WinterCG Web Standards, Web Crypto HMAC verification, per-request Env bindings, normalized Cache API keys, bounded upstream timeouts, and `ctx.waitUntil` telemetry.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cloudflare-workers.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json || node "$HOME/.agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs" --json || node "%USERPROFILE%/.agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs" --json || node .claude/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json || node .cursor/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`, `.claude/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`, `.cursor/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs` and global `-g` installs at `~/.agents/skills/cloudflare-workers/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Managing typed `Env` bindings (KV, R2, D1, Queues, Durable Objects) without leaking mutable state across isolates
 - Configuring `wrangler.toml` pinned `compatibility_date`, `nodejs_compat`, custom domains, and disabling preview endpoints
 - Using `ctx.waitUntil()`, Web Crypto (`crypto.subtle`), and streaming `Response` bodies within Worker CPU budgets
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cloudflare-workers.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json || node .claude/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json || node .cursor/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`, `.claude/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`, or `.cursor/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`.)*
 
 ## Architecture & Implementation Rules
 

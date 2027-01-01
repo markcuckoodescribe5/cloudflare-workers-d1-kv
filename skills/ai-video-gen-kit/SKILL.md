@@ -11,6 +11,16 @@ metadata:
 
 Production AI video generation kit orchestrating multi-shot diffusion storyboards across Wan, CogVideoX, and I2V adapters with pinned seeds, VRAM isolation, and atomic FFmpeg concat mastering.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-ai-video-gen-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json || node "$HOME/.agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs" --json || node "%USERPROFILE%/.agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs" --json || node .claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json || node .cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`, `.claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`, `.cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs` and global `-g` installs at `~/.agents/skills/ai-video-gen-kit/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Enforcing deterministic seed derivation, frame-count alignment (4k+1 / 8k+1), and resolution divisibility before GPU dispatch
 - Preventing CUDA out-of-memory crashes during sequential multi-clip generation by isolating per-shot cache cleanup
 - Assembling generated diffusion clips into normalized yuv420p H.264 masters via atomic FFmpeg concat lists
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-ai-video-gen-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json || node .claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json || node .cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`, `.claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`, or `.cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 
