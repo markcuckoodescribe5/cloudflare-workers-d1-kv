@@ -1,0 +1,13 @@
+{
+  "name": "@markcuckoodescribe5/cloudflare-workers-d1-kv",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (cloudflare-edge-kit, cloudflare-workers, turso, webhooks, wasm).",
+  "scripts": {
+    "postinstall": "node skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json",
+    "prepare": "node skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json",
+    "check": "node skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json",
+    "test": "node skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json"
+  }
+}
