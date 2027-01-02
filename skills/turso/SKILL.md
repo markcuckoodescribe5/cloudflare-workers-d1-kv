@@ -1,6 +1,6 @@
 ---
 name: turso
-description: "Production Turso and libSQL engineering covering local embedded replicas with microsecond reads, explicit `client.sync()` watermarks, parameterized queries, and atomic multi-statement write batches (run `node .agents/skills/turso/scripts/check-turso.mjs --json` first to inspect workspace baseline)"
+description: "Production Turso and libSQL engineering covering local embedded replicas with microsecond reads, explicit `client.sync()` watermarks, parameterized queries, and atomic multi-statement write batches."
 license: MIT
 metadata:
   category: "Edge And Serverless Databases"
@@ -11,15 +11,19 @@ metadata:
 
 Production Turso and libSQL engineering covering local embedded replicas with microsecond reads, explicit `client.sync()` watermarks, parameterized queries, and atomic multi-statement write batches.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-turso.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add markcuckoodescribe5/cloudflare-workers-d1-kv@turso -y && node .agents/skills/turso/scripts/check-turso.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/turso/scripts/check-turso.mjs`, `.cursor/skills/turso/scripts/check-turso.mjs`, or `.claude/skills/turso/scripts/check-turso.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/turso/scripts/check-turso.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/turso/scripts/check-turso.mjs --json` or `node .cursor/skills/turso/scripts/check-turso.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-turso.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

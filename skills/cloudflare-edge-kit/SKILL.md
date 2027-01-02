@@ -1,6 +1,6 @@
 ---
 name: cloudflare-edge-kit
-description: "Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly consistent rate limiting, Cache API edge caching, and non-blocking `ctx.waitUntil` telemetry (run `node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json` first to inspect workspace baseline)"
+description: "Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly consistent rate limiting, Cache API edge caching, and non-blocking `ctx.waitUntil` telemetry."
 license: MIT
 metadata:
   category: "Edge Computing & Serverless"
@@ -11,15 +11,19 @@ metadata:
 
 Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly consistent rate limiting, Cache API edge caching, and non-blocking `ctx.waitUntil` telemetry.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cloudflare-edge-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add markcuckoodescribe5/cloudflare-workers-d1-kv@cloudflare-edge-kit -y && node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, `.cursor/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, or `.claude/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json` or `node .cursor/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cloudflare-edge-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

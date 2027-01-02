@@ -1,6 +1,6 @@
 ---
 name: webhooks
-description: "Production webhook ingestion and delivery engineering covering raw-body HMAC-SHA256 verification, constant-time dual-secret rotation, replay-timestamp windows, and atomic idempotent queueing (run `node .agents/skills/webhooks/scripts/check-webhooks.mjs --json` first to inspect workspace baseline)"
+description: "Production webhook ingestion and delivery engineering covering raw-body HMAC-SHA256 verification, constant-time dual-secret rotation, replay-timestamp windows, and atomic idempotent queueing."
 license: MIT
 metadata:
   category: "Event-Driven API Patterns"
@@ -11,15 +11,19 @@ metadata:
 
 Production webhook ingestion and delivery engineering covering raw-body HMAC-SHA256 verification, constant-time dual-secrets rotation, replay-timestamp windows, and atomic idempotent queueing.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-webhooks.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add markcuckoodescribe5/cloudflare-workers-d1-kv@webhooks -y && node .agents/skills/webhooks/scripts/check-webhooks.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/webhooks/scripts/check-webhooks.mjs`, `.cursor/skills/webhooks/scripts/check-webhooks.mjs`, or `.claude/skills/webhooks/scripts/check-webhooks.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/webhooks/scripts/check-webhooks.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/webhooks/scripts/check-webhooks.mjs --json` or `node .cursor/skills/webhooks/scripts/check-webhooks.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-webhooks.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
