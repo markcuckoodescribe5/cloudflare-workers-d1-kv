@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (cloudflare-edge-kit, cloudflare-workers, turso, webhooks, wasm).",
+  "description": "Production AI coding agent skills and workspace verification rules (ai-video-gen-kit, claude-agent-kit, cloudflare-edge-kit, cloudflare-workers, cursor-rules-hub).",
   "scripts": {
-    "check": "node skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json",
-    "check:strict": "node skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --strict",
-    "test": "node skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json"
+    "postinstall": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "prepare": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "check": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "check:strict": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --strict",
+    "test": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json"
   }
 }

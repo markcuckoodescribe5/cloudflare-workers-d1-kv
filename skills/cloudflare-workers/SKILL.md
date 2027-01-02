@@ -4,22 +4,22 @@ description: "Production Cloudflare Workers edge engineering using WinterCG Web 
 license: MIT
 metadata:
   category: "Edge & Serverless Cloud"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Cloudflare Workers
 
 Production Cloudflare Workers edge engineering using WinterCG Web Standards, Web Crypto HMAC verification, per-request Env bindings, normalized Cache API keys, bounded upstream timeouts, and `ctx.waitUntil` telemetry.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-cloudflare-workers.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add markcuckoodescribe5/cloudflare-workers-d1-kv@cloudflare-workers -y && node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json
+node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json` (or `node .cursor/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json` / `node .claude/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/cloudflare-workers`, `~/.claude/skills/cloudflare-workers`, `.cursor/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`, or `.claude/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`, execute `node "<skill-folder-path>/scripts/check-cloudflare-workers.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --strict` to verify all baseline gates pass before finalizing.
 
@@ -29,14 +29,14 @@ Apply this skill when working on tasks involving:
 
 - Building low-latency Cloudflare Workers API gateways, signed webhook verifiers, or edge caching proxies
 - Managing typed `Env` bindings (KV, R2, D1, Queues, Durable Objects) without leaking mutable state across isolates
-- Configuring `wrangler.toml` pinned `compatibility_date`, `nodejs_compat`, custom domains, and disabling preview endpoints
+- Validating local `wrangler.toml` `compatibility_date`, `nodejs_compat`, and `.dev.vars` schema bindings with `wrangler deploy --dry-run --outdir dist`
 - Using `ctx.waitUntil()`, Web Crypto (`crypto.subtle`), and streaming `Response` bodies within Worker CPU budgets
 
 ## Architecture & Implementation Rules
 
-### 1. Isolate-Safe Statelessness, Typed `Env` Bindings & Custom Routes
+### 1. Isolate-Safe Statelessness, Typed `Env` Bindings & Local Dry-Run Validation
 - Treat Cloudflare Workers isolates as shared across requests: never store per-request secrets, auth claims, or tenant state in module-level globals — pass typed `Env` bindings explicitly through `ExportedHandler<Env>`.
-- Pin `compatibility_date` explicitly in `wrangler.toml`, set `workers_dev = false` for production environments, and bind services strictly to versioned Custom Domains or Route patterns.
+- Verify locally with `wrangler deploy --dry-run --outdir dist` that `wrangler.toml` pins an explicit `compatibility_date` and emits a clean Worker bundle without mutating remote Cloudflare routes or services.
 - Use standard Web Crypto (`crypto.subtle.importKey` + `crypto.subtle.verify`) for constant-time HMAC/JWT validation and avoid buffering large request/response bodies in memory when `ReadableStream` pass-through suffices.
 
 ### 2. Normalized Cache API, Bounded Subrequests & `ctx.waitUntil` Discipline
@@ -183,7 +183,7 @@ node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --js
 
 ## Implementation Workflow
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `wrangler.toml` `compatibility_date`, route bindings, `Env` interface definitions, and KV/Durable Object usage before editing Worker handlers.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `wrangler.toml` `compatibility_date`, local `.dev.vars` schema keys, `Env` interface definitions, and KV/Durable Object bindings before editing Worker handlers.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
 4. **Post-Edit Verification**: Run `node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
