@@ -1,6 +1,6 @@
 ---
 name: turso
-description: "Production Turso and libSQL engineering covering local embedded replicas with microsecond reads, explicit `client.sync()` watermarks, parameterized queries, and atomic multi-statement write batches."
+description: "Production Turso and libSQL engineering covering local embedded replicas with microsecond reads, explicit `client.sync()` watermarks, parameterized queries, and atomic multi-statement write batches. Includes bundled read-only workspace baseline inspector (`node .agents/skills/turso/scripts/check-turso.mjs --json`)."
 license: MIT
 metadata:
   category: "Edge And Serverless Databases"
@@ -11,7 +11,7 @@ metadata:
 
 Production Turso and libSQL engineering covering local embedded replicas with microsecond reads, explicit `client.sync()` watermarks, parameterized queries, and atomic multi-statement write batches.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add markcuckoodescribe5/cloudflare-workers-d1-kv@turso -y && node .agents/skills/turso/scripts/check-turso.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/turso/scripts/check-turso.mjs`, `.cursor/skills/turso/scripts/check-turso.mjs`, or `.claude/skills/turso/scripts/check-turso.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/turso/scripts/check-turso.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/turso/scripts/check-turso.mjs --json` (or `node .cursor/skills/turso/scripts/check-turso.mjs --json` / `node .claude/skills/turso/scripts/check-turso.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/turso/scripts/check-turso.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

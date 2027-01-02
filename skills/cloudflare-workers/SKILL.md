@@ -1,6 +1,6 @@
 ---
 name: cloudflare-workers
-description: "Production Cloudflare Workers edge engineering using WinterCG Web Standards, Web Crypto HMAC verification, per-request Env bindings, normalized Cache API keys, bounded upstream timeouts, and `ctx.waitUntil` telemetry."
+description: "Production Cloudflare Workers edge engineering using WinterCG Web Standards, Web Crypto HMAC verification, per-request Env bindings, normalized Cache API keys, bounded upstream timeouts, and `ctx.waitUntil` telemetry. Includes bundled read-only workspace baseline inspector (`node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json`)."
 license: MIT
 metadata:
   category: "Edge & Serverless Cloud"
@@ -11,7 +11,7 @@ metadata:
 
 Production Cloudflare Workers edge engineering using WinterCG Web Standards, Web Crypto HMAC verification, per-request Env bindings, normalized Cache API keys, bounded upstream timeouts, and `ctx.waitUntil` telemetry.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add markcuckoodescribe5/cloudflare-workers-d1-kv@cloudflare-workers -y && node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`, `.cursor/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`, or `.claude/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json` (or `node .cursor/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json` / `node .claude/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

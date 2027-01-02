@@ -1,6 +1,6 @@
 ---
 name: claude-agent-kit
-description: "Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral prompt caching, strict tool allowlists, and token/iteration circuit breakers."
+description: "Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral prompt caching, strict tool allowlists, and token/iteration circuit breakers. Includes bundled read-only workspace baseline inspector (`node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json`)."
 license: MIT
 metadata:
   category: "AI Agents & Tool Use"
@@ -11,7 +11,7 @@ metadata:
 
 Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral prompt caching, strict tool allowlists, and token/iteration circuit breakers.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add markcuckoodescribe5/cloudflare-workers-d1-kv@claude-agent-kit -y && node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs`, `.cursor/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs`, or `.claude/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json` (or `node .cursor/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json` / `node .claude/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

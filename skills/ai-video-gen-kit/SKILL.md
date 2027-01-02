@@ -1,6 +1,6 @@
 ---
 name: ai-video-gen-kit
-description: "Production AI video generation kit orchestrating multi-shot diffusion storyboards across Wan, CogVideoX, and I2V adapters with pinned seeds, VRAM isolation, and atomic FFmpeg concat mastering."
+description: "Production AI video generation kit orchestrating multi-shot diffusion storyboards across Wan, CogVideoX, and I2V adapters with pinned seeds, VRAM isolation, and atomic FFmpeg concat mastering. Includes bundled read-only workspace baseline inspector (`node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json`)."
 license: MIT
 metadata:
   category: "AI Video Generation"
@@ -11,7 +11,7 @@ metadata:
 
 Production AI video generation kit orchestrating multi-shot diffusion storyboards across Wan, CogVideoX, and I2V adapters with pinned seeds, VRAM isolation, and atomic FFmpeg concat mastering.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add markcuckoodescribe5/cloudflare-workers-d1-kv@ai-video-gen-kit -y && node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`, `.cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`, or `.claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json` (or `node .cursor/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json` / `node .claude/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
