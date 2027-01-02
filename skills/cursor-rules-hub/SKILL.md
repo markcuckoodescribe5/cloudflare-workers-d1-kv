@@ -4,7 +4,7 @@ description: "Production Cursor `.cursor/rules/*.mdc` authoring hub covering tig
 license: MIT
 metadata:
   category: "AI Coding Workflows & Rules"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Cursor Rules Hub

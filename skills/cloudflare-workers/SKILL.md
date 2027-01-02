@@ -4,7 +4,7 @@ description: "Production Cloudflare Workers edge engineering using WinterCG Web 
 license: MIT
 metadata:
   category: "Edge & Serverless Cloud"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Cloudflare Workers

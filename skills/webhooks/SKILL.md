@@ -4,7 +4,7 @@ description: "Production webhook ingestion and delivery engineering covering raw
 license: MIT
 metadata:
   category: "Event-Driven API Patterns"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Webhooks

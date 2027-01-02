@@ -4,7 +4,7 @@ description: "Production Cloudflare Workers edge kit combining Web Crypto HMAC r
 license: MIT
 metadata:
   category: "Edge Computing & Serverless"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Cloudflare Edge Kit

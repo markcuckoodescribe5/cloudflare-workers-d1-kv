@@ -4,7 +4,7 @@ description: "Production AI video generation kit orchestrating multi-shot diffus
 license: MIT
 metadata:
   category: "AI Video Generation"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # AI Video Gen Kit

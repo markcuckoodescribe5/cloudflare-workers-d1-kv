@@ -4,7 +4,7 @@ description: "Production Claude agent engineering kit implementing bounded `tool
 license: MIT
 metadata:
   category: "AI Agents & Tool Use"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Claude Agent Kit

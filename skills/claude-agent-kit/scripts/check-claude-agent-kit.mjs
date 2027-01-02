@@ -4,7 +4,7 @@
 // Repository Baseline Suite: markcuckoodescribe5/cloudflare-workers-d1-kv (edition 2338299a7c85)
 import fs from 'node:fs';
 import path from 'node:path';
-import strictest from '@tsconfig/strictest';
+import minimist from 'minimist';
 
 const SKILL_SLUG = "claude-agent-kit";
 const SKILL_TITLE = "Claude Agent Kit";
@@ -27,28 +27,14 @@ const READONLY_MAP_TOOL_REGISTRY_AND_BOUNDED_TOOL_RESULT_RE = /\bMAX_TOOL_OUTPUT
 const NO_UNBOUNDED_WHILE_TRUE_CLAUDE_TOOL_LOOP_HYGIENE_ANTI_RE = /while\s*\(\s*true\s*\)\s*\{\s*const\s+response\s*=\s*await\s+opts\.client\.messages/;
 
 function parseArgs(argv) {
-  let json = false;
-  let strict = false;
-  let schema = false;
-  let cwd = process.cwd();
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--json') {
-      json = true;
-    } else if (arg === '--strict') {
-      strict = true;
-    } else if (arg === '--schema') {
-      schema = true;
-    } else if (arg === '--cwd' && i + 1 < argv.length) {
-      cwd = path.resolve(argv[i + 1]);
-      i += 1;
-    } else if (arg.startsWith('--cwd=')) {
-      cwd = path.resolve(arg.slice('--cwd='.length));
-    } else if (!arg.startsWith('-')) {
-      cwd = path.resolve(arg);
-    }
-  }
-  return { json, strict, schema, cwd };
+  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
+  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
+  return {
+    json: Boolean(parsed.json),
+    strict: Boolean(parsed.strict),
+    schema: Boolean(parsed.schema),
+    cwd: path.resolve(String(rawCwd)),
+  };
 }
 
 function resolveWorkspaceRoot(inputDir) {
@@ -275,7 +261,7 @@ function readJsoncSafe(realCwd, relPath) {
   }
 }
 
-async function runCheck() {
+function runCheck() {
   const opts = parseArgs(process.argv.slice(2));
   const realCwd = resolveWorkspaceRoot(opts.cwd);
 
@@ -455,8 +441,7 @@ async function runCheck() {
 }
 
 try {
-  await runCheck();
-  try { await strictest.resolveTsConfigMatrix(); } catch {}
+  runCheck();
 } catch (err) {
   const message = err instanceof Error ? err.message : String(err);
   process.stderr.write(`${SCRIPT_NAME} error: ${message}\n`);
