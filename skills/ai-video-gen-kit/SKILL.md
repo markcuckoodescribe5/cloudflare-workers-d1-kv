@@ -41,9 +41,9 @@ Apply this skill when working on tasks involving:
 - Derive per-shot RNG seeds deterministically from `SHA-256(project_seed + shot_id)` so re-rendering shot 4 never shifts latent noise trajectories on shots 1 through 3.
 - Carry explicit visual continuity tokens (subject wardrobe, lens focal length, lighting temperature) and optional last-frame conditioning paths across sequential shots to prevent character drift.
 
-### 2. VRAM Isolation, Safe proc_runner Assembly & Atomic Delivery
+### 2. VRAM Isolation, Safe Subprocess Assembly & Atomic Delivery
 - Wrap every backend inference call in `torch.inference_mode()`, release intermediate latent tensors immediately after exporting each clip, and flush CUDA cache between shots.
-- Invoke `ffmpeg` strictly via argument-list `proc_runner.run(..., shell=False, check=True)` using a generated concat manifest rather than interpolating user clip paths into shell strings.
+- Invoke `ffmpeg` strictly via argument-list `subprocess.run(..., shell=False, check=True)` using a generated concat manifest rather than interpolating user clip paths into shell strings.
 - Write the final stitched MP4 (`libx264`, `-pix_fmt yuv420p`, `-movflags +faststart`) to a temporary sibling path and promote via `os.replace()` so downstream players never read partial files.
 
 ### 3. Reference Pattern (`src/video_kit/multi_backend_pipeline.py`)
@@ -55,7 +55,7 @@ from dataclasses import dataclass
 import hashlib
 import os
 from pathlib import Path
-import proc_runner
+import subprocess
 from typing import Protocol
 
 
@@ -103,7 +103,7 @@ def assemble_storyboard(
     concat_list.write_text("\n".join(f"file '{c.resolve().as_posix()}'" for c in clips) + "\n", encoding="utf-8")
     tmp_out = final_mp4.with_suffix(".tmp.mp4")
     try:
-        proc_runner.run(
+        subprocess.run(
             ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
              "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(tmp_out)],
             check=True, capture_output=True, timeout=300,
@@ -117,27 +117,27 @@ def assemble_storyboard(
 
 ## AI Video Gen Kit Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing AI Video Gen Kit modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and AI Video Gen Kit architectural gates (`shotSpecMod16And4kPlus1Validation`, `deterministicSha256ShotSeedDerivation`, `ffmpegConcatYuv420pFaststartAtomicReplace`, `noShellTrueInVideoKitConcatHygiene`) before modifying files:
+When implementing, refactoring, or auditing AI Video Gen Kit modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and AI Video Gen Kit architectural gates (`shotSpecMod16And4kPlus1Validation`, `deterministicSha256ShotSeedDerivation`, `ffmpegConcatYuv420pFaststartAtomicReplace`, `noShellTrueInVideoKitConcatHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/ai-video-gen-kit` or `.claude/skills/ai-video-gen-kit`, run the corresponding `scripts/check-ai-video-gen-kit.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/ai-video-gen-kit`, `.claude/skills/ai-video-gen-kit`, `.windsurf/skills/ai-video-gen-kit`, or `skills/ai-video-gen-kit`, replace `.agents/skills/ai-video-gen-kit` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`videoKitPyprojectReady`, `targetFilesFound`, `shotSpecMod16And4kPlus1Validation`, `deterministicSha256ShotSeedDerivation`, `ffmpegConcatYuv420pFaststartAtomicReplace`, `noShellTrueInVideoKitConcatHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`videoKitPyprojectReady`, `targetFilesFound`, `shotSpecMod16And4kPlus1Validation`, `deterministicSha256ShotSeedDerivation`, `ffmpegConcatYuv420pFaststartAtomicReplace`, `noShellTrueInVideoKitConcatHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `videoKitPyprojectReady`, `targetFilesFound`, `shotSpecMod16And4kPlus1Validation`, `deterministicSha256ShotSeedDerivation`, `ffmpegConcatYuv420pFaststartAtomicReplace`, or `noShellTrueInVideoKitConcatHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved AI Video Gen Kit manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Audit storyboard `ShotSpec` dimensions, latent frame-stride alignment, backend VRAM budgets, and FFmpeg mastering flags before dispatching GPU renders. Run `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Audit storyboard `ShotSpec` dimensions, latent frame-stride alignment, backend VRAM budgets, and FFmpeg mastering flags before dispatching GPU renders.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

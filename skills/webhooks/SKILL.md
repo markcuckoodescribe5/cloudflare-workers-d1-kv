@@ -9,7 +9,7 @@ metadata:
 
 # Webhooks
 
-Production webhook ingestion and delivery engineering covering raw-body HMAC-SHA256 verification, constant-time dual-secrets rotation, replay-timestamp windows, and atomic idempotent queueing.
+Production webhook ingestion and delivery engineering covering raw-body HMAC-SHA256 verification, constant-time dual-secret rotation, replay-timestamp windows, and atomic idempotent queueing.
 
 ## Quick Start
 
@@ -30,7 +30,7 @@ node .agents/skills/webhooks/scripts/check-webhooks.mjs --json
 Apply this skill when working on tasks involving:
 
 - Verifying inbound webhook HMAC-SHA256 signatures strictly against raw request `Buffer` bytes before JSON parsing
-- Enforcing timestamp replay-tolerance windows (`t=<unix>`) and zero-downtime dual-secrets signing key rotation
+- Enforcing timestamp replay-tolerance windows (`t=<unix>`) and zero-downtime dual-secret signing key rotation
 - Preventing duplicate side effects across at-least-once webhook retries via atomic `event_id` deduplication stores
 - Decoupling webhook HTTP ingress (`202 Accepted` in < 250 ms) from slow downstream business workers via durable queues
 - Preventing timing side-channel leaks using `crypto.timingSafeEqual` on equal-length digest buffers
@@ -38,7 +38,7 @@ Apply this skill when working on tasks involving:
 
 ## Architecture & Implementation Rules
 
-### 1. Raw-Body HMAC Verification, Replay Windows & Dual-secrets Rotation
+### 1. Raw-Body HMAC Verification, Replay Windows & Dual-Secret Rotation
 - Compute HMAC-SHA256 strictly over the exact raw request body `Buffer` concatenated with the signed timestamp (`${t}.${rawBody}`); never verify against re-serialized `JSON.stringify(req.body)`.
 - Compare computed and supplied hex digests using `crypto.timingSafeEqual` only after validating identical byte lengths so timing oracles and `RangeError` crashes cannot occur.
 - Reject any delivery whose signed Unix timestamp deviates from server UTC time by more than a tight replay window (e.g., `300s`) to neutralize captured-request replay attacks.
@@ -92,8 +92,8 @@ export function verifyWebhookSignature(rawBody: Buffer, sigHeader: string, opts:
 
   const prefix = Buffer.from(`${parsed.timestamp}.`, 'utf8');
   const signedBytes = Buffer.concat([prefix, rawBody]);
-  for (const secrets of opts.secrets) {
-    const expected = createHmac('sha256', secrets).update(signedBytes).digest();
+  for (const secret of opts.secrets) {
+    const expected = createHmac('sha256', secret).update(signedBytes).digest();
     for (const candidateHex of parsed.signatures) {
       const candidate = Buffer.from(candidateHex, 'hex');
       if (candidate.length === expected.length && timingSafeEqual(candidate, expected)) return true;
@@ -127,27 +127,27 @@ export async function ingestWebhook(
 
 ## Webhooks Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Webhooks modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Webhooks architectural gates (`rawBufferSkewAndMultiSecretRotation`, `lengthCheckedTimingSafeEqual`, `atomicIdempotencyClaimAnd202Enqueue`, `noDirectStringEqualityOnWebhookSignatureHygiene`) before modifying files:
+When implementing, refactoring, or auditing Webhooks modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Webhooks architectural gates (`rawBufferSkewAndMultiSecretRotation`, `lengthCheckedTimingSafeEqual`, `atomicIdempotencyClaimAnd202Enqueue`, `noDirectStringEqualityOnWebhookSignatureHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/webhooks/scripts/check-webhooks.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/webhooks` or `.claude/skills/webhooks`, run the corresponding `scripts/check-webhooks.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/webhooks`, `.claude/skills/webhooks`, `.windsurf/skills/webhooks`, or `skills/webhooks`, replace `.agents/skills/webhooks` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`webhooksTsConfigReady`, `targetFilesFound`, `rawBufferSkewAndMultiSecretRotation`, `lengthCheckedTimingSafeEqual`, `atomicIdempotencyClaimAnd202Enqueue`, `noDirectStringEqualityOnWebhookSignatureHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`webhooksTsConfigReady`, `targetFilesFound`, `rawBufferSkewAndMultiSecretRotation`, `lengthCheckedTimingSafeEqual`, `atomicIdempotencyClaimAnd202Enqueue`, `noDirectStringEqualityOnWebhookSignatureHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `webhooksTsConfigReady`, `targetFilesFound`, `rawBufferSkewAndMultiSecretRotation`, `lengthCheckedTimingSafeEqual`, `atomicIdempotencyClaimAnd202Enqueue`, or `noDirectStringEqualityOnWebhookSignatureHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Webhooks manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect HTTP body-parser middleware order to confirm raw `Buffer` bytes reach the webhook verifier untouched before any JSON middleware runs. Run `node .agents/skills/webhooks/scripts/check-webhooks.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/webhooks/scripts/check-webhooks.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect HTTP body-parser middleware order to confirm raw `Buffer` bytes reach the webhook verifier untouched before any JSON middleware runs.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/webhooks/scripts/check-webhooks.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/webhooks/scripts/check-webhooks.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

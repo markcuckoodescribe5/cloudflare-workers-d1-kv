@@ -9,7 +9,7 @@ metadata:
 
 # Claude Agent Kit
 
-Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral prompt caching, strict tool allowlists, and tokens/iteration circuit breakers.
+Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral prompt caching, strict tool allowlists, and token/iteration circuit breakers.
 
 ## Quick Start
 
@@ -30,8 +30,8 @@ node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json
 Apply this skill when working on tasks involving:
 
 - Implementing autonomous multi-turn Claude agent loops with typed `tool_use` dispatch and `tool_result` correlation
-- Reducing input tokens latency and cost using `cache_control: { type: 'ephemeral' }` on system prompts and tool schemas
-- Enforcing hard `maxTurns`, cumulative tokens budgets, and per-tool timeouts to stop runaway agent loops
+- Reducing input token latency and cost using `cache_control: { type: 'ephemeral' }` on system prompts and tool schemas
+- Enforcing hard `maxTurns`, cumulative token budgets, and per-tool timeouts to stop runaway agent loops
 - Gating destructive tool calls behind explicit allowlists and structured error returns (`is_error: true`)
 
 ## Architecture & Implementation Rules
@@ -87,7 +87,7 @@ export async function runClaudeAgentLoop(opts: AgentRunOptions) {
       { signal: opts.signal },
     );
     totalTokens += response.usage.input_tokens + response.usage.output_tokens;
-    if (totalTokens > opts.maxTotalTokens) throw new Error(`tokens budget exceeded: ${totalTokens}`);
+    if (totalTokens > opts.maxTotalTokens) throw new Error(`Token budget exceeded: ${totalTokens}`);
     messages.push({ role: "assistant", content: response.content });
 
     const calls = response.content.filter((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
@@ -117,27 +117,27 @@ export async function runClaudeAgentLoop(opts: AgentRunOptions) {
 
 ## Claude Agent Kit Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Claude Agent Kit modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Claude Agent Kit architectural gates (`ephemeralCacheControlOnToolsAndSystem`, `boundedTurnsTotalTokensAndAbortSignal`, `readonlyMapToolRegistryAndBoundedToolResult`, `noUnboundedWhileTrueClaudeToolLoopHygiene`) before modifying files:
+When implementing, refactoring, or auditing Claude Agent Kit modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Claude Agent Kit architectural gates (`ephemeralCacheControlOnToolsAndSystem`, `boundedTurnsTotalTokensAndAbortSignal`, `readonlyMapToolRegistryAndBoundedToolResult`, `noUnboundedWhileTrueClaudeToolLoopHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/claude-agent-kit` or `.claude/skills/claude-agent-kit`, run the corresponding `scripts/check-claude-agent-kit.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/claude-agent-kit`, `.claude/skills/claude-agent-kit`, `.windsurf/skills/claude-agent-kit`, or `skills/claude-agent-kit`, replace `.agents/skills/claude-agent-kit` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`claudeAgentKitSdkReady`, `targetFilesFound`, `ephemeralCacheControlOnToolsAndSystem`, `boundedTurnsTotalTokensAndAbortSignal`, `readonlyMapToolRegistryAndBoundedToolResult`, `noUnboundedWhileTrueClaudeToolLoopHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`claudeAgentKitSdkReady`, `targetFilesFound`, `ephemeralCacheControlOnToolsAndSystem`, `boundedTurnsTotalTokensAndAbortSignal`, `readonlyMapToolRegistryAndBoundedToolResult`, `noUnboundedWhileTrueClaudeToolLoopHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `claudeAgentKitSdkReady`, `targetFilesFound`, `ephemeralCacheControlOnToolsAndSystem`, `boundedTurnsTotalTokensAndAbortSignal`, `readonlyMapToolRegistryAndBoundedToolResult`, or `noUnboundedWhileTrueClaudeToolLoopHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Claude Agent Kit manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect tool schemas, `maxTurns`/`maxTotalTokens` circuit breakers, and `cache_control` breakpoint placement before wiring Claude agent workflows. Run `node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect tool schemas, `maxTurns`/`maxTotalTokens` circuit breakers, and `cache_control` breakpoint placement before wiring Claude agent workflows.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

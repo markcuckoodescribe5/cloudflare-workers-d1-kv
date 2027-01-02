@@ -102,27 +102,27 @@ After editing any file matched by these globs, execute and confirm zero errors:
 
 ## Cursor Rules Hub Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Cursor Rules Hub modules, use the bundled read-only workspace inspector to inspect `.cursor/rules/backend-api-contracts.mdc`, `.cursorignore`, target `*.mdc` files, and Cursor Rules Hub architectural gates (`scopedMonorepoGlobsFrontmatter`, `numberedMandatoryInvariantsAndAntiPatterns`, `canonicalReferenceFilesAndPnpmVerification`, `noConflictingWildcardAlwaysApplyInHubHygiene`) before modifying files:
+When implementing, refactoring, or auditing Cursor Rules Hub modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `.cursor/rules/backend-api-contracts.mdc`, `.cursorignore`, target `*.mdc` files, and Cursor Rules Hub architectural gates (`scopedMonorepoGlobsFrontmatter`, `numberedMandatoryInvariantsAndAntiPatterns`, `canonicalReferenceFilesAndPnpmVerification`, `noConflictingWildcardAlwaysApplyInHubHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/cursor-rules-hub` or `.claude/skills/cursor-rules-hub`, run the corresponding `scripts/check-cursor-rules-hub.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/cursor-rules-hub`, `.claude/skills/cursor-rules-hub`, `.windsurf/skills/cursor-rules-hub`, or `skills/cursor-rules-hub`, replace `.agents/skills/cursor-rules-hub` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`cursorRulesHubMdcReady`, `targetFilesFound`, `scopedMonorepoGlobsFrontmatter`, `numberedMandatoryInvariantsAndAntiPatterns`, `canonicalReferenceFilesAndPnpmVerification`, `noConflictingWildcardAlwaysApplyInHubHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`cursorRulesHubMdcReady`, `targetFilesFound`, `scopedMonorepoGlobsFrontmatter`, `numberedMandatoryInvariantsAndAntiPatterns`, `canonicalReferenceFilesAndPnpmVerification`, `noConflictingWildcardAlwaysApplyInHubHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `cursorRulesHubMdcReady`, `targetFilesFound`, `scopedMonorepoGlobsFrontmatter`, `numberedMandatoryInvariantsAndAntiPatterns`, `canonicalReferenceFilesAndPnpmVerification`, or `noConflictingWildcardAlwaysApplyInHubHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Cursor Rules Hub manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inventory existing `.cursor/rules/*.mdc` frontmatter globs, `alwaysApply` flags, and overlapping directory coverage before adding or editing rules. Run `node .agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inventory existing `.cursor/rules/*.mdc` frontmatter globs, `alwaysApply` flags, and overlapping directory coverage before adding or editing rules.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

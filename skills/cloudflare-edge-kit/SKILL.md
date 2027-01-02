@@ -61,10 +61,10 @@ interface QuotaVerdict {
   readonly retryAfterSeconds: number;
 }
 
-async function verifyHmacSignature(message: string, sigHex: string, secrets: string): Promise<boolean> {
+async function verifyHmacSignature(message: string, sigHex: string, secret: string): Promise<boolean> {
   if (!/^[0-9a-f]{64}$/i.test(sigHex)) return false;
   const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey("raw", enc.encode(secrets), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
   const sigBytes = new Uint8Array(sigHex.match(/.{2}/g)!.map((b) => parseInt(b, 16)));
   return crypto.subtle.verify("HMAC", key, sigBytes, enc.encode(message));
 }
@@ -122,27 +122,27 @@ export default worker;
 
 ## Cloudflare Edge Kit Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Cloudflare Edge Kit modules, use the bundled read-only workspace inspector to inspect `wrangler.toml`, `wrangler.jsonc`, `package.json`, target `*.ts, *.js, *.mjs` files, and Cloudflare Edge Kit architectural gates (`durableObjectQuotaRateLimiter`, `trackingParamStrippedCanonicalCacheKey`, `noSetCookieCachePutAndUpstreamTimeout`, `noSetCookieResponseCachedAtEdgeHygiene`) before modifying files:
+When implementing, refactoring, or auditing Cloudflare Edge Kit modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `wrangler.toml`, `wrangler.jsonc`, `package.json`, target `*.ts, *.js, *.mjs` files, and Cloudflare Edge Kit architectural gates (`durableObjectQuotaRateLimiter`, `trackingParamStrippedCanonicalCacheKey`, `noSetCookieCachePutAndUpstreamTimeout`, `noSetCookieResponseCachedAtEdgeHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/cloudflare-edge-kit` or `.claude/skills/cloudflare-edge-kit`, run the corresponding `scripts/check-cloudflare-edge-kit.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/cloudflare-edge-kit`, `.claude/skills/cloudflare-edge-kit`, `.windsurf/skills/cloudflare-edge-kit`, or `skills/cloudflare-edge-kit`, replace `.agents/skills/cloudflare-edge-kit` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`cloudflareEdgeKitWranglerReady`, `targetFilesFound`, `durableObjectQuotaRateLimiter`, `trackingParamStrippedCanonicalCacheKey`, `noSetCookieCachePutAndUpstreamTimeout`, `noSetCookieResponseCachedAtEdgeHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`cloudflareEdgeKitWranglerReady`, `targetFilesFound`, `durableObjectQuotaRateLimiter`, `trackingParamStrippedCanonicalCacheKey`, `noSetCookieCachePutAndUpstreamTimeout`, `noSetCookieResponseCachedAtEdgeHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `cloudflareEdgeKitWranglerReady`, `targetFilesFound`, `durableObjectQuotaRateLimiter`, `trackingParamStrippedCanonicalCacheKey`, `noSetCookieCachePutAndUpstreamTimeout`, or `noSetCookieResponseCachedAtEdgeHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Cloudflare Edge Kit manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Review `wrangler.toml` bindings (`DurableObjectNamespace`, `compatibility_date`, encrypted secrets) and cache-key normalization rules before editing edge handlers. Run `node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Review `wrangler.toml` bindings (`DurableObjectNamespace`, `compatibility_date`, encrypted secrets) and cache-key normalization rules before editing edge handlers.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
