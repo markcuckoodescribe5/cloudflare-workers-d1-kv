@@ -1,6 +1,6 @@
 ---
 name: claude-agent-kit
-description: "Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral prompt caching, strict tool allowlists, and token/iteration circuit breakers."
+description: "Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral prompt caching, strict tool allowlists, and token/iteration circuit breakers (run `node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Agents & Tool Use"

@@ -1,6 +1,6 @@
 ---
 name: cloudflare-workers
-description: "Production Cloudflare Workers edge engineering using WinterCG Web Standards, Web Crypto HMAC verification, per-request Env bindings, normalized Cache API keys, bounded upstream timeouts, and `ctx.waitUntil` telemetry."
+description: "Production Cloudflare Workers edge engineering using WinterCG Web Standards, Web Crypto HMAC verification, per-request Env bindings, normalized Cache API keys, bounded upstream timeouts, and `ctx.waitUntil` telemetry (run `node .agents/skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Edge & Serverless Cloud"

@@ -1,6 +1,6 @@
 ---
 name: ai-video-gen-kit
-description: "Production AI video generation kit orchestrating multi-shot diffusion storyboards across Wan, CogVideoX, and I2V adapters with pinned seeds, VRAM isolation, and atomic FFmpeg concat mastering."
+description: "Production AI video generation kit orchestrating multi-shot diffusion storyboards across Wan, CogVideoX, and I2V adapters with pinned seeds, VRAM isolation, and atomic FFmpeg concat mastering (run `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Video Generation"

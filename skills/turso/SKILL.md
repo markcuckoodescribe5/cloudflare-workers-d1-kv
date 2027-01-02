@@ -1,6 +1,6 @@
 ---
 name: turso
-description: "Production Turso and libSQL engineering covering local embedded replicas with microsecond reads, explicit `client.sync()` watermarks, parameterized queries, and atomic multi-statement write batches."
+description: "Production Turso and libSQL engineering covering local embedded replicas with microsecond reads, explicit `client.sync()` watermarks, parameterized queries, and atomic multi-statement write batches (run `node .agents/skills/turso/scripts/check-turso.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Edge And Serverless Databases"

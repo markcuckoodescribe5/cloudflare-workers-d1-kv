@@ -1,6 +1,6 @@
 ---
 name: cursor-rules-hub
-description: "Production Cursor `.cursor/rules/*.mdc` authoring hub covering tight glob scoping, zero-bloat context budgets, enforceable architectural invariants, and deterministic post-edit verification gates."
+description: "Production Cursor `.cursor/rules/*.mdc` authoring hub covering tight glob scoping, zero-bloat context budgets, enforceable architectural invariants, and deterministic post-edit verification gates (run `node .agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Coding Workflows & Rules"

@@ -1,6 +1,6 @@
 ---
 name: webhooks
-description: "Production webhook ingestion and delivery engineering covering raw-body HMAC-SHA256 verification, constant-time dual-secret rotation, replay-timestamp windows, and atomic idempotent queueing."
+description: "Production webhook ingestion and delivery engineering covering raw-body HMAC-SHA256 verification, constant-time dual-secret rotation, replay-timestamp windows, and atomic idempotent queueing (run `node .agents/skills/webhooks/scripts/check-webhooks.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Event-Driven API Patterns"

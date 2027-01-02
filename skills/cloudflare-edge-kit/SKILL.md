@@ -1,6 +1,6 @@
 ---
 name: cloudflare-edge-kit
-description: "Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly consistent rate limiting, Cache API edge caching, and non-blocking `ctx.waitUntil` telemetry."
+description: "Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly consistent rate limiting, Cache API edge caching, and non-blocking `ctx.waitUntil` telemetry (run `node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Edge Computing & Serverless"
